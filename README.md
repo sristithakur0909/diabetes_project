@@ -8,7 +8,7 @@ A Machine Learning project developed during my internship at Naviotech Solution 
 
 ## Application Preview
 
-![Diabetic Prediction System](screenshots/diabetes-app.webp)
+![Diabetic Prediction System](diabetes-app.webp)
 
 ## Dataset
 
