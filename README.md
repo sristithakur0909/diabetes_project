@@ -1,73 +1,95 @@
-# Diabetic Prediction System — Logistic Regression
+# Diabetic Prediction System
 
-Naviotech Solution Pvt. Ltd. — Machine Learning Internship
-**Author:** Sristi Thakur
+A Machine Learning project developed during my internship at Naviotech Solution Pvt. Ltd. This application uses a Logistic Regression classifier to predict diabetes based on medical diagnostic measurements.
 
-Predicts whether a patient is likely diabetic from routine diagnostic
-measurements, using a Logistic Regression classifier trained on the
-[kandij/diabetes-dataset](https://www.kaggle.com/datasets/kandij/diabetes-dataset).
+## Live Application
 
-## Project Structure
+[Try the Diabetic Prediction System](https://diabetes-project-ruddy.vercel.app)
 
-```
-diabetes_project/
-├── ml/
-│   ├── diabetes.csv         # training dataset (Kaggle: kandij/diabetes-dataset)
-│   ├── train.py             # full training + evaluation pipeline
-│   ├── save_model.py        # trains final model and exports it for the API
-│   └── results.json         # saved metrics from the evaluation run
-├── backend/
-│   ├── app.py                # Flask REST API serving the model
-│   ├── requirements.txt
-│   ├── model.joblib          # trained Logistic Regression model
-│   ├── scaler.joblib         # fitted StandardScaler
-│   └── feature_order.joblib  # expected input feature order
-├── frontend/
-│   └── index.html            # single-page form that calls the API
-└── README.md
-```
+## Application Preview
+
+![Diabetic Prediction System](screenshots/diabetes-app.webp)
 
 ## Dataset
 
-- 768 records, 8 input features, binary target `Outcome` (1 = Diabetic, 0 = Not Diabetic)
-- Features: Pregnancies, Glucose, BloodPressure, SkinThickness, Insulin, BMI,
-  DiabetesPedigreeFunction, Age
-- Source: Kaggle — `kandij/diabetes-dataset`
+The project uses the Pima Indians Diabetes Dataset from Kaggle.
 
-## Model
+**Dataset Details:**
+* 768 records
+* 8 input features
+* Binary classification target
 
-- Algorithm: Logistic Regression (scikit-learn)
-- Preprocessing: StandardScaler on all 8 features
-- Split: 80% train (614) / 20% test (154), stratified
-- Validation: 5-fold stratified cross-validation on the training set
+**Features include:**
+* Pregnancies
+* Glucose
+* Blood Pressure
+* Skin Thickness
+* Insulin
+* BMI
+* Diabetes Pedigree Function
+* Age
 
-## Results
+## Technologies Used
 
-See `ml/results.json` for the full metrics from the training run, including
-accuracy, precision, recall, F1-score, the confusion matrix and the learned
-feature coefficients.
+* Python
+* Pandas
+* NumPy
+* Scikit learn
+* Flask
+* Logistic Regression
 
-## Running locally
+## Model Development
+
+* Used Logistic Regression for binary classification.
+* Applied StandardScaler for feature scaling.
+* Split the dataset into 80% training and 20% testing data.
+* Used 5 fold stratified cross validation.
+* Evaluated the model using accuracy, precision, recall and F1 score.
+
+## Project Structure
+
+```text
+diabetes_project/
+    ml/
+        diabetes.csv
+        train.py
+        save_model.py
+        results.json
+    backend/
+        app.py
+        requirements.txt
+        model.joblib
+        scaler.joblib
+        feature_order.joblib
+    frontend/
+        index.html
+    screenshots/
+        diabetes-app.webp
+    README.md
+```
+
+## Run Locally
+
+Install the required dependencies:
 
 ```bash
 cd ml
-python train.py          # reproduce the evaluation
-python save_model.py     # retrain and export model.joblib / scaler.joblib
+python train.py
+python save_model.py
 
 cd ../backend
 pip install -r requirements.txt
-python app.py             # serves on http://localhost:5000
+python app.py
 ```
 
-Open `frontend/index.html` in a browser (update `API_URL` at the top of the
-script to point at your backend once deployed).
+Open `frontend/index.html` in your browser and configure the API URL if required.
 
 ## Deployment
 
-- **Backend** — deployed on Render as a Python web service (`gunicorn app:app`).
-- **Frontend** — deployed on Vercel as a static site.
+**Frontend:** [Live Application](https://diabetes-project-ruddy.vercel.app)
 
-> The deployed application URLs are listed below and should also be used in the project report/PPT:
->
-> - Live Application: https://diabetes-project-ruddy.vercel.app
-> - Backend API: https://diabetes-prediction-api-hcj6.onrender.com
+**Backend:** [Render API](https://diabetes-prediction-api-hcj6.onrender.com)
+
+## Author
+
+Sristi Thakur
